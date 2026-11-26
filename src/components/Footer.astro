@@ -1,0 +1,57 @@
+---
+import { ArrowUp } from '@lucide/astro';
+import { portfolioData } from '../data/portfolio.js';
+
+const { site, social, footer } = portfolioData;
+const quickLinks = social.profiles.slice(0, 3);
+---
+
+<footer class="py-12 sm:py-16">
+  <div class="mx-auto max-w-5xl px-5 sm:px-8 flex flex-col gap-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="flex flex-col gap-1.5">
+        <a
+          href={`mailto:${site.email}`}
+          class="text-sm font-medium text-[var(--text-primary)] hover:underline underline-offset-4 w-fit"
+        >
+          {site.email}
+        </a>
+        <p class="font-mono text-xs text-[var(--text-muted)]">
+          {site.location} ({site.timezone}) · {site.availability.label}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5">
+        {quickLinks.map((profile) => (
+          <a
+            href={profile.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+          >
+            {profile.name}
+          </a>
+        ))}
+
+        <a
+          href="#top"
+          data-magnetic
+          data-magnetic-strength="0.22"
+          data-magnetic-max="5"
+          aria-label="Back to top"
+          class="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+        >
+          <span>Top</span>
+          <ArrowUp class="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <div class="pt-6 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-[11px] text-[var(--text-muted)]">
+      <p>
+        © {footer.year} {footer.copyrightName}. All rights reserved.
+      </p>
+      <p>{footer.builtWith}</p>
+    </div>
+  </div>
+</footer>

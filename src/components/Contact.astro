@@ -1,0 +1,234 @@
+---
+import { Copy, Check, Download, Mail, Phone, Send } from '@lucide/astro';
+import SectionHeader from './SectionHeader.astro';
+import { portfolioData } from '../data/portfolio.js';
+
+const { contact } = portfolioData;
+---
+
+<section
+  id="contact"
+  data-section-id="contact"
+  data-section-label="06 / Contact"
+  aria-labelledby="contact-heading"
+  class="border-b border-[var(--border-subtle)] py-20 sm:py-24"
+>
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <SectionHeader
+      eyebrow={contact.eyebrow}
+      title={contact.title}
+      description={contact.description}
+      headingId="contact-heading"
+    />
+
+    <div data-reveal-group class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <!-- Contact Form & Direct Email -->
+      <div
+        data-reveal-item
+        class="lg:col-span-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-7 flex flex-col gap-6"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[var(--border-subtle)]">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--text-muted)]">
+              Direct Contact
+            </span>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+              <a
+                href={`mailto:${contact.email}`}
+                class="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-[var(--text-primary)] hover:underline underline-offset-4"
+              >
+                <Mail class="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
+                <span>{contact.email}</span>
+              </a>
+              {contact.phone && (
+                <a
+                  href={`tel:${contact.phone.replace(/\s+/g, '')}`}
+                  class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                >
+                  <Phone class="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden="true" />
+                  <span>{contact.phone}</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-copy-email={contact.email}
+            class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+          >
+            <Copy class="h-3.5 w-3.5" data-copy-icon aria-hidden="true" />
+            <Check class="h-3.5 w-3.5 hidden" data-check-icon aria-hidden="true" />
+            <span data-copy-label>Copy</span>
+          </button>
+        </div>
+
+        <form data-contact-form class="flex flex-col gap-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="contact-name" class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                Name
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Jane Doe"
+                class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--text-primary)] focus:outline-none transition-colors"
+              />
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="contact-email" class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                Email
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="jane@company.com"
+                class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--text-primary)] focus:outline-none transition-colors"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="contact-message" class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+              Message
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Share context about your team, project, or timeline..."
+              class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--text-primary)] focus:outline-none transition-colors resize-y"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+            <button
+              type="submit"
+              data-magnetic
+              data-magnetic-strength="0.2"
+              data-magnetic-max="5"
+              class="inline-flex items-center gap-2 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-sm font-medium text-[var(--bg-primary)] hover:opacity-90 transition-opacity cursor-pointer"
+            >
+              <Send class="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Send Message</span>
+            </button>
+
+            <p data-form-status aria-live="polite" class="font-mono text-xs text-[var(--text-muted)]">
+              {contact.responseTime}
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Resume / CV Card -->
+      <aside
+        data-spotlight-card
+        data-reveal-item
+        class="spotlight-card lg:col-span-2 rounded-lg p-6 sm:p-7 flex flex-col justify-between gap-8"
+      >
+        <div class="flex flex-col gap-3">
+          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+            Document // CV
+          </span>
+
+          <h3 class="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
+            {contact.resumeTitle}
+          </h3>
+
+          <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+            {contact.resumeDescription}
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-4 pt-5 border-t border-[var(--border-subtle)]">
+          <p class="font-mono text-xs text-[var(--text-muted)]">
+            {contact.resumeMeta}
+          </p>
+
+          <a
+            href={contact.resumeUrl}
+            download={contact.resumeFileName}
+            data-magnetic
+            data-magnetic-strength="0.22"
+            data-magnetic-max="6"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[var(--text-primary)] px-5 py-3 text-sm font-medium text-[var(--bg-primary)] hover:opacity-90 transition-opacity"
+          >
+            <Download class="h-4 w-4" aria-hidden="true" />
+            <span>Download Resume (PDF)</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  const bindContactControls = () => {
+    const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+    if (copyBtn && copyBtn.dataset.bound !== 'true') {
+      copyBtn.dataset.bound = 'true';
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.dataset.copyEmail ?? '';
+        const copyIcon = copyBtn.querySelector('[data-copy-icon]');
+        const checkIcon = copyBtn.querySelector('[data-check-icon]');
+        const label = copyBtn.querySelector('[data-copy-label]');
+
+        try {
+          await navigator.clipboard.writeText(email);
+          copyIcon?.classList.add('hidden');
+          checkIcon?.classList.remove('hidden');
+          if (label) label.textContent = 'Copied';
+
+          window.setTimeout(() => {
+            copyIcon?.classList.remove('hidden');
+            checkIcon?.classList.add('hidden');
+            if (label) label.textContent = 'Copy';
+          }, 2000);
+        } catch (_) {
+          if (label) label.textContent = email;
+        }
+      });
+    }
+
+    const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+    if (form && form.dataset.bound !== 'true') {
+      form.dataset.bound = 'true';
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const status = form.querySelector<HTMLElement>('[data-form-status]');
+        const formData = new FormData(form);
+        const name = String(formData.get('name') ?? '').trim();
+        const email = String(formData.get('email') ?? '').trim();
+        const message = String(formData.get('message') ?? '').trim();
+
+        if (!name || !email || !message) {
+          if (status) status.textContent = 'Please complete all fields before sending.';
+          return;
+        }
+
+        const recipient =
+          document.querySelector<HTMLButtonElement>('[data-copy-email]')?.dataset.copyEmail ??
+          'sarthaknande19@gmail.com';
+        const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+        window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+
+        if (status) {
+          status.textContent = 'Opening your email client with prefilled details...';
+        }
+        form.reset();
+      });
+    }
+  };
+
+  document.addEventListener('astro:page-load', bindContactControls);
+</script>

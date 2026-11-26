@@ -1,0 +1,139 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { portfolioData } from '../data/portfolio.js';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = portfolioData.site.title,
+  description = portfolioData.site.description,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, portfolioData.site.url);
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={portfolioData.site.name} />
+    <link rel="canonical" href={canonicalURL.toString()} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL.toString()} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+
+    <ClientRouter />
+
+    <!-- Prevent FOUC on initial load and preserve theme across View Transitions -->
+    <script is:inline>
+      (function () {
+        const getThemePreference = () => {
+          try {
+            const stored = localStorage.getItem('theme');
+            if (stored === 'dark' || stored === 'light') return stored;
+          } catch (_) {}
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        };
+
+        const applyTheme = (doc, theme) => {
+          const isDark = theme === 'dark';
+          doc.documentElement.classList.toggle('dark', isDark);
+          doc.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        };
+
+        applyTheme(document, getThemePreference());
+
+        if (!window.__themeTransitionBound) {
+          window.__themeTransitionBound = true;
+          document.addEventListener('astro:before-swap', (event) => {
+            applyTheme(event.newDocument, getThemePreference());
+          });
+        }
+      })();
+    </script>
+  </head>
+  <body id="top" class="min-h-screen flex flex-col antialiased selection:bg-[var(--text-primary)] selection:text-[var(--bg-primary)]">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[var(--text-primary)] focus:text-[var(--bg-primary)] focus:text-sm focus:font-mono"
+    >
+      Skip to main content
+    </a>
+
+    <Navbar />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      import { initPortfolioMotion, cleanupPortfolioMotion } from '../scripts/motion';
+
+      const bindThemeControls = () => {
+        const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+        const syncButtons = () => {
+          const isDark = document.documentElement.classList.contains('dark');
+          buttons.forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(isDark));
+            btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+          });
+        };
+
+        syncButtons();
+
+        buttons.forEach((btn) => {
+          if (btn.dataset.bound === 'true') return;
+          btn.dataset.bound = 'true';
+          btn.addEventListener('click', () => {
+            const nextDark = !document.documentElement.classList.contains('dark');
+            document.documentElement.classList.toggle('dark', nextDark);
+            document.documentElement.style.colorScheme = nextDark ? 'dark' : 'light';
+            try {
+              localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+            } catch (_) {}
+            syncButtons();
+          });
+        });
+
+        const mobileToggle = document.querySelector<HTMLButtonElement>('[data-mobile-toggle]');
+        const mobileNav = document.querySelector<HTMLElement>('[data-mobile-nav]');
+        if (mobileToggle && mobileNav && mobileToggle.dataset.bound !== 'true') {
+          mobileToggle.dataset.bound = 'true';
+          mobileToggle.addEventListener('click', () => {
+            const isHidden = mobileNav.classList.toggle('hidden');
+            mobileToggle.setAttribute('aria-expanded', String(!isHidden));
+          });
+        }
+      };
+
+      document.addEventListener('astro:before-swap', () => {
+        cleanupPortfolioMotion();
+      });
+
+      document.addEventListener('astro:page-load', () => {
+        bindThemeControls();
+        initPortfolioMotion();
+      });
+    </script>
+  </body>
+</html>

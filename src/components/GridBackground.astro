@@ -1,0 +1,21 @@
+---
+// Interactive monochrome grid backdrop for Hero section
+---
+
+<div
+  aria-hidden="true"
+  data-mono-grid
+  class="pointer-events-none absolute inset-0 overflow-hidden"
+>
+  <div class="mono-grid-base absolute -inset-8"></div>
+  <div class="mono-grid-highlight absolute -inset-8 hidden md:block"></div>
+  <!-- Subtle radial vignette fading grid smoothly into the page background -->
+  <div
+    class="absolute inset-0"
+    style="background: radial-gradient(ellipse 85% 75% at 50% 35%, transparent 35%, var(--bg-primary) 100%);"
+  ></div>
+  <div
+    class="absolute inset-x-0 bottom-0 h-32"
+    style="background: linear-gradient(to top, var(--bg-primary), transparent);"
+  ></div>
+</div>

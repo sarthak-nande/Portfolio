@@ -1,0 +1,53 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import { portfolioData } from '../data/portfolio.js';
+
+const { skills } = portfolioData;
+---
+
+<section
+  id="skills"
+  data-section-id="skills"
+  data-section-label="01 / Skills"
+  aria-labelledby="skills-heading"
+  class="border-b border-[var(--border-subtle)] py-20 sm:py-24"
+>
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <SectionHeader
+      eyebrow={skills.eyebrow}
+      title={skills.title}
+      description={skills.description}
+      headingId="skills-heading"
+    />
+
+    <!-- Structured Typographic Grid (No proficiency bars, percentages, or star ratings) -->
+    <div
+      data-reveal-group
+      class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[var(--border-subtle)]"
+    >
+      {skills.categories.map((group) => (
+        <div
+          data-reveal-item
+          class="border-r border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] p-6 sm:p-7 flex flex-col gap-5"
+        >
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="text-base font-medium tracking-tight text-[var(--text-primary)]">
+              {group.title}
+            </h3>
+            <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              {group.code}
+            </span>
+          </div>
+
+          <ul class="flex flex-wrap gap-2" aria-label={group.title}>
+            {group.items.map((skill) => (
+              <li class="inline-flex items-center rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]">
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

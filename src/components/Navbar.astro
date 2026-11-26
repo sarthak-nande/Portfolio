@@ -1,0 +1,118 @@
+---
+import { Sun, Moon, Menu } from '@lucide/astro';
+import { portfolioData } from '../data/portfolio.js';
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-[var(--border-subtle)] backdrop-blur-md transition-colors duration-200"
+  style="background-color: var(--nav-bg);"
+>
+  <div class="mx-auto max-w-5xl px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <!-- Brand -->
+    <a
+      href="#top"
+      data-magnetic
+      data-magnetic-strength="0.2"
+      data-magnetic-max="5"
+      class="inline-flex items-center gap-2.5 group focus-visible:rounded-sm"
+    >
+      <span
+        class="inline-flex h-7 w-7 items-center justify-center rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] font-mono text-xs font-semibold tracking-tight text-[var(--text-primary)] transition-colors group-hover:bg-[var(--text-primary)] group-hover:text-[var(--bg-primary)]"
+      >
+        {portfolioData.site.monogram}
+      </span>
+      <span class="text-sm font-medium tracking-tight text-[var(--text-primary)]">
+        {portfolioData.site.name}
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+      {portfolioData.navigation.map((item) => (
+        <a
+          href={item.href}
+          data-nav-link
+          data-nav-target={item.id}
+          data-magnetic
+          data-magnetic-strength="0.18"
+          data-magnetic-max="4"
+          class="px-3 py-1.5 rounded-md text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] data-[active]:text-[var(--text-primary)] data-[active]:bg-[var(--bg-elevated)] transition-colors"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Right Controls: Active Section Readout + Theme Toggle + Mobile Menu -->
+    <div class="flex items-center gap-2.5">
+      <div
+        aria-live="polite"
+        class="hidden lg:inline-flex items-center gap-2 px-2.5 py-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] font-mono text-[11px] text-[var(--text-muted)]"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-[var(--text-primary)]"></span>
+        <span data-active-section>00 / Overview</span>
+      </div>
+
+      <button
+        type="button"
+        data-theme-toggle
+        data-magnetic
+        data-magnetic-strength="0.22"
+        data-magnetic-max="5"
+        aria-label="Toggle color theme"
+        aria-pressed="false"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
+      >
+        <Sun class="h-4 w-4 hidden dark:block" aria-hidden="true" />
+        <Moon class="h-4 w-4 block dark:hidden" aria-hidden="true" />
+      </button>
+
+      <button
+        type="button"
+        data-mobile-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Toggle navigation menu"
+        class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+      >
+        <Menu class="h-4 w-4" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav
+    id="mobile-nav"
+    data-mobile-nav
+    aria-label="Mobile navigation"
+    class="hidden md:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] px-5 py-4"
+  >
+    <ul class="grid grid-cols-2 gap-2">
+      {portfolioData.navigation.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            data-nav-link
+            data-nav-target={item.id}
+            class="flex items-center justify-between px-3 py-2.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+          >
+            <span>{item.label}</span>
+            <span class="font-mono text-[10px] text-[var(--text-muted)]">{item.index}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <!-- Scroll-linked progress hairline -->
+  <div
+    aria-hidden="true"
+    class="absolute inset-x-0 bottom-0 h-[1.5px] bg-transparent overflow-hidden pointer-events-none"
+  >
+    <div
+      data-scroll-progress
+      class="h-full w-full origin-left bg-[var(--text-primary)] opacity-85"
+      style="transform: scaleX(0); will-change: transform;"
+    ></div>
+  </div>
+</header>

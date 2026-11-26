@@ -1,0 +1,98 @@
+---
+import { ArrowDownRight, FileText } from '@lucide/astro';
+import GridBackground from './GridBackground.astro';
+import { portfolioData } from '../data/portfolio.js';
+
+const { hero, site } = portfolioData;
+---
+
+<section
+  id="overview"
+  data-section-id="overview"
+  data-section-label="00 / Overview"
+  class="relative border-b border-[var(--border-subtle)] overflow-hidden"
+>
+  <GridBackground />
+
+  <div class="relative z-10 mx-auto max-w-5xl px-5 sm:px-8 pt-20 pb-16 sm:pt-28 sm:pb-24">
+    <!-- Availability Status Indicator (Strict Monochrome, No Photo/Avatar) -->
+    {site.availability.active && (
+      <div class="mb-8 inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 px-3.5 py-1.5 backdrop-blur-sm">
+        <span class="relative flex h-2 w-2 items-center justify-center" aria-hidden="true">
+          <span class="mono-pulse-ring absolute inline-flex h-full w-full rounded-full bg-[var(--text-primary)]"></span>
+          <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--text-primary)]"></span>
+        </span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-secondary)]">
+          {site.availability.label}
+        </span>
+      </div>
+    )}
+
+    <p class="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
+      {hero.eyebrow}
+    </p>
+
+    <!-- Masked Multiline Headline -->
+    <h1 class="text-4xl sm:text-6xl md:text-[4.25rem] font-semibold tracking-[-0.035em] leading-[1.05] text-[var(--text-primary)] max-w-4xl">
+      {hero.headlineLines.map((line) => (
+        <span class="block" data-reveal="hero">
+          {line}
+        </span>
+      ))}
+    </h1>
+
+    <p class="mt-7 max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]">
+      {hero.summary}
+    </p>
+
+    <!-- Quick CTAs with Magnetic Micro-Interactions -->
+    <div class="mt-9 flex flex-wrap items-center gap-3.5">
+      <a
+        href={hero.primaryCta.href}
+        data-magnetic
+        data-magnetic-strength="0.22"
+        data-magnetic-max="6"
+        class="inline-flex items-center gap-2 rounded-md bg-[var(--text-primary)] px-5 py-2.5 text-sm font-medium text-[var(--bg-primary)] transition-opacity hover:opacity-90"
+      >
+        <span>{hero.primaryCta.label}</span>
+        <ArrowDownRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+
+      <a
+        href={hero.secondaryCta.href}
+        data-magnetic
+        data-magnetic-strength="0.22"
+        data-magnetic-max="6"
+        class="inline-flex items-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-elevated)]"
+      >
+        <span>{hero.secondaryCta.label}</span>
+      </a>
+
+      <a
+        href={site.resumeUrl}
+        download={site.resumeFileName}
+        data-magnetic
+        data-magnetic-strength="0.2"
+        data-magnetic-max="5"
+        class="inline-flex items-center gap-1.5 px-3 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+      >
+        <FileText class="h-3.5 w-3.5" aria-hidden="true" />
+        <span>Resume.pdf</span>
+      </a>
+    </div>
+
+    <!-- Technical Metadata Strip -->
+    <dl class="mt-14 pt-8 border-t border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-3 gap-6">
+      {hero.metadata.map((item) => (
+        <div class="flex flex-col gap-1">
+          <dt class="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--text-muted)]">
+            {item.label}
+          </dt>
+          <dd class="text-sm font-medium text-[var(--text-primary)]">
+            {item.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

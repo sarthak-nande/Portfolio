@@ -1,0 +1,87 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import BrandIcon from './icons/BrandIcon.astro';
+import SectionHeader from './SectionHeader.astro';
+import { portfolioData } from '../data/portfolio.js';
+
+const { projects } = portfolioData;
+---
+
+<section
+  id="projects"
+  data-section-id="projects"
+  data-section-label="02 / Projects"
+  aria-labelledby="projects-heading"
+  class="border-b border-[var(--border-subtle)] py-20 sm:py-24"
+>
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <SectionHeader
+      eyebrow={projects.eyebrow}
+      title={projects.title}
+      description={projects.description}
+      headingId="projects-heading"
+    />
+
+    <!-- Typography-focused Uniform Grid with Spotlight & CSS Mask Border Tracing (No screenshots/images) -->
+    <div data-reveal-group class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+      {projects.items.map((project) => (
+        <article
+          data-spotlight-card
+          data-reveal-item
+          class="spotlight-card rounded-lg p-6 sm:p-7 flex flex-col justify-between gap-6"
+        >
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                {project.index} · {project.category}
+              </span>
+              <span class="font-mono text-[11px] text-[var(--text-muted)]">
+                {project.year}
+              </span>
+            </div>
+
+            <h3 class="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
+              {project.name}
+            </h3>
+
+            <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+              {project.description}
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-5 pt-4 border-t border-[var(--border-subtle)]">
+            <ul class="flex flex-wrap gap-1.5" aria-label={`Technologies used in ${project.name}`}>
+              {project.stack.map((tech) => (
+                <li class="rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+
+            <div class="flex items-center gap-5">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-primary)] hover:underline underline-offset-4"
+              >
+                <span>Live Demo</span>
+                <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline underline-offset-4 transition-colors"
+              >
+                <BrandIcon name="github" class="h-3.5 w-3.5" />
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

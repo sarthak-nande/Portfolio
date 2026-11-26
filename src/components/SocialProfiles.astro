@@ -1,0 +1,93 @@
+---
+import {
+  Code2,
+  Terminal,
+  BookOpen,
+  Mail,
+  ArrowUpRight,
+} from '@lucide/astro';
+import BrandIcon from './icons/BrandIcon.astro';
+import SectionHeader from './SectionHeader.astro';
+import { portfolioData } from '../data/portfolio.js';
+
+const { social } = portfolioData;
+
+const iconComponents = {
+  code: Code2,
+  terminal: Terminal,
+  book: BookOpen,
+  mail: Mail,
+};
+---
+
+<section
+  id="elsewhere"
+  data-section-id="elsewhere"
+  data-section-label="03 / Elsewhere"
+  aria-labelledby="elsewhere-heading"
+  class="border-b border-[var(--border-subtle)] py-20 sm:py-24"
+>
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <SectionHeader
+      eyebrow={social.eyebrow}
+      title={social.title}
+      description={social.description}
+      headingId="elsewhere-heading"
+    />
+
+    <!-- Bento Grid of Developer Profiles with Spotlight & Mask Border Tracing -->
+    <div data-reveal-group class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {social.profiles.map((profile) => {
+        const isBrand = profile.icon === 'github' || profile.icon === 'linkedin';
+        const isExternal = profile.url.startsWith('http');
+        const Icon = !isBrand
+          ? iconComponents[profile.icon as keyof typeof iconComponents] ?? Code2
+          : null;
+        return (
+          <a
+            href={profile.url}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noopener noreferrer' : undefined}
+            data-spotlight-card
+            data-reveal-item
+            class="spotlight-card group rounded-lg p-6 flex flex-col justify-between gap-5 focus-visible:outline-2"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-primary)]">
+                {isBrand ? (
+                  <BrandIcon name={profile.icon as 'github' | 'linkedin'} class="h-4 w-4" />
+                ) : (
+                  Icon && <Icon class="h-4 w-4" aria-hidden="true" />
+                )}
+              </div>
+
+              <ArrowUpRight
+                class="h-4 w-4 text-[var(--text-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--text-primary)]"
+                aria-hidden="true"
+              />
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-base font-semibold tracking-tight text-[var(--text-primary)]">
+                  {profile.name}
+                </h3>
+                <span class="font-mono text-xs text-[var(--text-muted)]">
+                  {profile.handle}
+                </span>
+              </div>
+
+              <p class="text-xs leading-relaxed text-[var(--text-secondary)]">
+                {profile.description}
+              </p>
+            </div>
+
+            <p class="pt-3 border-t border-[var(--border-subtle)] font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+              {profile.metric}
+            </p>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>

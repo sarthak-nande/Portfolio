@@ -1,0 +1,105 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import SectionHeader from './SectionHeader.astro';
+import { portfolioData } from '../data/portfolio.js';
+
+const { experience } = portfolioData;
+---
+
+<section
+  id="experience"
+  data-section-id="experience"
+  data-section-label="04 / Experience"
+  aria-labelledby="experience-heading"
+  class="border-b border-[var(--border-subtle)] py-20 sm:py-24"
+>
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <SectionHeader
+      eyebrow={experience.eyebrow}
+      title={experience.title}
+      description={experience.description}
+      headingId="experience-heading"
+    />
+
+    <div data-reveal-group class="border-t border-[var(--border-subtle)]">
+      {experience.items.map((entry) => (
+        <article
+          data-reveal-item
+          class="border-b border-[var(--border-subtle)] py-8 sm:py-10 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-5 md:gap-10"
+        >
+          <!-- Left Column: Dates, Company, Location -->
+          <div class="flex flex-col gap-1.5">
+            <time class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
+              {entry.period}
+            </time>
+            {entry.companyUrl ? (
+              <a
+                href={entry.companyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-sm font-medium text-[var(--text-primary)] hover:underline underline-offset-4 w-fit"
+              >
+                <span>{entry.company}</span>
+                <ArrowUpRight class="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden="true" />
+              </a>
+            ) : (
+              <span class="text-sm font-medium text-[var(--text-primary)]">{entry.company}</span>
+            )}
+            <p class="font-mono text-[11px] text-[var(--text-muted)]">
+              {entry.location} · {entry.type}
+            </p>
+          </div>
+
+          <!-- Right Column: Role & Impact Bullets -->
+          <div class="flex flex-col gap-4">
+            <h3 class="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+              {entry.role}
+            </h3>
+
+            <ul class="flex flex-col gap-2.5">
+              {entry.highlights.map((bullet) => (
+                <li class="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <span
+                    aria-hidden="true"
+                    class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--text-muted)]"
+                  ></span>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+
+      {experience.education && (
+        <article
+          data-reveal-item
+          class="border-b border-[var(--border-subtle)] py-7 sm:py-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4 md:gap-10"
+        >
+          <div class="flex flex-col gap-1">
+            <time class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
+              {experience.education.period}
+            </time>
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+              Education
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-baseline justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <h3 class="text-base font-semibold tracking-tight text-[var(--text-primary)]">
+                {experience.education.degree}
+              </h3>
+              <p class="text-sm text-[var(--text-secondary)]">
+                {experience.education.institution}
+              </p>
+            </div>
+            <span class="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)]">
+              {experience.education.metric}
+            </span>
+          </div>
+        </article>
+      )}
+    </div>
+  </div>
+</section>

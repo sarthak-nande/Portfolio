@@ -1,0 +1,71 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import SectionHeader from './SectionHeader.astro';
+import { portfolioData } from '../data/portfolio.js';
+
+const { achievements } = portfolioData;
+---
+
+<section
+  id="highlights"
+  data-section-id="highlights"
+  data-section-label="05 / Highlights"
+  aria-labelledby="highlights-heading"
+  class="border-b border-[var(--border-subtle)] py-20 sm:py-24"
+>
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <SectionHeader
+      eyebrow={achievements.eyebrow}
+      title={achievements.title}
+      description={achievements.description}
+      headingId="highlights-heading"
+    />
+
+    <div data-reveal-group class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+      {achievements.items.map((item) => (
+        <article
+          data-spotlight-card
+          data-reveal-item
+          class="spotlight-card rounded-lg p-6 sm:p-7 flex flex-col justify-between gap-5"
+        >
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+                {item.category}
+              </span>
+              <span class="font-mono text-[11px] text-[var(--text-muted)]">
+                {item.year}
+              </span>
+            </div>
+
+            <h3 class="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+              {item.title}
+            </h3>
+
+            <p class="font-mono text-xs text-[var(--text-muted)]">
+              {item.context}
+            </p>
+
+            <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+              {item.description}
+            </p>
+          </div>
+
+          {item.url && (
+            <div class="pt-4 border-t border-[var(--border-subtle)]">
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-primary)] hover:underline underline-offset-4"
+              >
+                <span>{item.linkLabel ?? 'View Details'}</span>
+                <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

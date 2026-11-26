@@ -1,0 +1,256 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg-primary: #ffffff;
+  --bg-surface: #fafafa;
+  --bg-elevated: #f4f4f5;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --spotlight-color: rgba(9, 9, 11, 0.045);
+  --border-trace-color: rgba(9, 9, 11, 0.42);
+  --grid-line-color: rgba(9, 9, 11, 0.055);
+  --grid-highlight-color: rgba(9, 9, 11, 0.14);
+  --nav-bg: rgba(255, 255, 255, 0.82);
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-primary: #09090b;
+  --bg-surface: #0f0f12;
+  --bg-elevated: #18181b;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --border-subtle: #27272a;
+  --border-strong: #3f3f46;
+  --spotlight-color: rgba(255, 255, 255, 0.06);
+  --border-trace-color: rgba(255, 255, 255, 0.48);
+  --grid-line-color: rgba(255, 255, 255, 0.055);
+  --grid-highlight-color: rgba(255, 255, 255, 0.16);
+  --nav-bg: rgba(9, 9, 11, 0.82);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  ::selection {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 3px;
+  }
+}
+
+/* Lenis Smooth Scrolling support */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Interactive monochrome grid background */
+.mono-grid-base {
+  background-image:
+    linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: translate3d(var(--grid-shift-x, 0px), var(--grid-shift-y, 0px), 0);
+  will-change: transform;
+}
+
+.mono-grid-highlight {
+  background-image:
+    linear-gradient(to right, var(--grid-highlight-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-highlight-color) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: translate3d(var(--grid-shift-x, 0px), var(--grid-shift-y, 0px), 0);
+  -webkit-mask-image: radial-gradient(
+    360px circle at var(--grid-cursor-x, 50%) var(--grid-cursor-y, 35%),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.35) 45%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    360px circle at var(--grid-cursor-x, 50%) var(--grid-cursor-y, 35%),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.35) 45%,
+    transparent 75%
+  );
+  will-change: transform;
+}
+
+/* Cursor-Reactive Spotlight & CSS Mask Border Tracing Cards */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(
+      280px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+      var(--border-trace-color),
+      transparent 65%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .spotlight-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(
+      360px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+      var(--spotlight-color),
+      transparent 72%
+    );
+    opacity: 0;
+    transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .spotlight-card:hover::before,
+  .spotlight-card:hover::after,
+  .spotlight-card:focus-within::before {
+    opacity: 1;
+  }
+
+  .spotlight-card:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+/* Masked Multiline Word Reveals */
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.reveal-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Monochrome pulse indicator for availability */
+@keyframes mono-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.mono-pulse-ring {
+  animation: mono-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Accessibility: Complete Reduced Motion Fallback */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .mono-grid-base,
+  .mono-grid-highlight {
+    transform: none !important;
+  }
+
+  .spotlight-card::before,
+  .spotlight-card::after {
+    display: none !important;
+  }
+
+  .reveal-word {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .mono-pulse-ring {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}

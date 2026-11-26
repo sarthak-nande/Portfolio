@@ -1,0 +1,28 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  headingId: string;
+}
+
+const { eyebrow, title, description, headingId } = Astro.props;
+---
+
+<div class="mb-10 md:mb-14 flex flex-col gap-3 max-w-2xl">
+  <p class="font-mono text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
+    {eyebrow}
+  </p>
+  <h2
+    id={headingId}
+    data-reveal="scroll"
+    class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-[var(--text-primary)] leading-[1.15]"
+  >
+    {title}
+  </h2>
+  {description && (
+    <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+      {description}
+    </p>
+  )}
+</div>
